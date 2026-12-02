@@ -1,4 +1,6 @@
 import { loadProjects } from "./project-loader.js";
+import { revealBatch } from "./reveal.js";
+import { ScrollTrigger } from "../gsap-setup.js";
 
 /* ============================================
     Projects Grid (projects.html)
@@ -58,5 +60,9 @@ export function initProjectsList() {
         projects.forEach(function (project) {
             list.appendChild(buildCard(project));
         });
+
+        // Cards are built after the page loads, so animate them here
+        revealBatch(list.children);
+        ScrollTrigger.refresh();
     });
 }

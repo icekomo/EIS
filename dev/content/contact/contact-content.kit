@@ -42,7 +42,7 @@
                 
                 <div id="hour-container">
                     <p>MONDAY — FRIDAY</p>
-                    <p id="hour-right">8:00 AM — 6:00 PM</p>
+                    <p id="hour-right">8:00 AM — 4:00 PM</p>
                 </div>
             </div>
 
@@ -82,6 +82,18 @@
                         placeholder="Tell us about your project requirements..." required></textarea>
                 </div>
 
+                <div class="full upload-field">
+                    <label for="attachments">Attachments <span class="optional">(optional)</span></label>
+                    <label for="attachments" id="uploadDrop" class="upload-drop">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span class="upload-text"><strong>Click to upload</strong> or drag and drop</span>
+                        <span class="upload-hint">Images or PDFs, up to 5 files, 10 MB each</span>
+                    </label>
+                    <input type="file" id="attachments" name="attachment" class="upload-input"
+                        accept="image/*,.pdf,application/pdf" multiple>
+                    <ul id="uploadList" class="upload-list"></ul>
+                </div>
+
                 <!-- Sets the email subject line for submissions -->
                 <input type="hidden" name="_subject" value="New Contact Form Submission">
 
@@ -108,19 +120,108 @@
     var successBox = document.getElementById('formSuccess');
     var errorBox = document.getElementById('formError');
     var submitBtn = document.getElementById('contactSubmitBtn');
+    var fileInput = document.getElementById('attachments');
+    var dropZone = document.getElementById('uploadDrop');
+    var fileList = document.getElementById('uploadList');
 
     if (!form) return;
 
+    /* ---------- Attachments ---------- */
+    var MAX_FILES = 5;
+    var MAX_SIZE = 10 * 1024 * 1024; // 10 MB per file
+    var files = [];
+
+    function isAllowed(file) {
+        return /^image\//.test(file.type) || file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+    }
+
+    function formatSize(bytes) {
+        return bytes < 1024 * 1024
+            ? Math.max(1, Math.round(bytes / 1024)) + ' KB'
+            : (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    function showError(message) {
+        errorBox.textContent = message;
+        errorBox.style.display = 'block';
+    }
+
+    function renderFiles() {
+        fileList.innerHTML = '';
+        files.forEach(function (file, index) {
+            var li = document.createElement('li');
+            var icon = file.type === 'application/pdf' || /\.pdf$/i.test(file.name) ? 'fa-file-pdf' : 'fa-file-image';
+            li.innerHTML = '<i class="fa-solid ' + icon + '"></i>' +
+                '<span class="upload-name"></span>' +
+                '<span class="upload-size">' + formatSize(file.size) + '</span>' +
+                '<span class="upload-remove" role="button" tabindex="0" aria-label="Remove file"><i class="fa-solid fa-xmark"></i></span>';
+            li.querySelector('.upload-name').textContent = file.name;
+            var remove = li.querySelector('.upload-remove');
+            function removeFile() { files.splice(index, 1); renderFiles(); }
+            remove.addEventListener('click', removeFile);
+            remove.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); removeFile(); }
+            });
+            fileList.appendChild(li);
+        });
+    }
+
+    function addFiles(newFiles) {
+        errorBox.style.display = 'none';
+        var problems = [];
+        Array.prototype.forEach.call(newFiles, function (file) {
+            if (!isAllowed(file)) {
+                problems.push(file.name + ' is not an image or PDF.');
+            } else if (file.size > MAX_SIZE) {
+                problems.push(file.name + ' is larger than 10 MB.');
+            } else if (files.length >= MAX_FILES) {
+                problems.push('You can attach up to ' + MAX_FILES + ' files.');
+            } else {
+                files.push(file);
+            }
+        });
+        renderFiles();
+        if (problems.length) showError(problems.filter(function (p, i) { return problems.indexOf(p) === i; }).join(' '));
+    }
+
+    if (fileInput) {
+        fileInput.addEventListener('change', function () {
+            addFiles(fileInput.files);
+            fileInput.value = ''; // allow re-selecting the same file
+        });
+
+        ['dragenter', 'dragover'].forEach(function (type) {
+            dropZone.addEventListener(type, function (e) {
+                e.preventDefault();
+                dropZone.classList.add('is-dragging');
+            });
+        });
+        ['dragleave', 'drop'].forEach(function (type) {
+            dropZone.addEventListener(type, function (e) {
+                e.preventDefault();
+                dropZone.classList.remove('is-dragging');
+            });
+        });
+        dropZone.addEventListener('drop', function (e) {
+            if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+        });
+    }
+
+    /* ---------- Submit ---------- */
     form.addEventListener('submit', function (event) {
         event.preventDefault();
 
         errorBox.style.display = 'none';
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending...';
+        submitBtn.textContent = files.length ? 'Uploading...' : 'Sending...';
+
+        var data = new FormData(form);
+        data.delete('attachment');
+        files.forEach(function (file) { data.append('attachment', file, file.name); });
 
         fetch(form.action, {
             method: 'POST',
-            body: new FormData(form),
+            body: data,
             headers: { 'Accept': 'application/json' }
         }).then(function (response) {
             if (response.ok) {
@@ -135,8 +236,7 @@
                 });
             }
         }).catch(function (error) {
-            errorBox.textContent = error.message || 'Oops! There was a problem submitting your form.';
-            errorBox.style.display = 'block';
+            showError(error.message || 'Oops! There was a problem submitting your form.');
         }).finally(function () {
             submitBtn.disabled = false;
             submitBtn.textContent = 'Send Inquiry';

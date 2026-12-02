@@ -1,5 +1,7 @@
 import { getProjectBySlug } from "./project-loader.js";
 import { GLightbox } from "../glightbox-setup.js";
+import { intro, reveal, revealBatch } from "./reveal.js";
+import { ScrollTrigger } from "../gsap-setup.js";
 
 /* ============================================
            Project Detail (project-detail.html)
@@ -168,6 +170,22 @@ function populateProject(project) {
     populateSEO(project);
 }
 
+/* ============================================
+    Animations — run after the template is
+    filled in, since the page starts empty
+============================================ */
+function animateProject() {
+    intro("#project-hero-left > *");
+    intro("#project-hero-right", { y: 0, scale: 1.03, duration: 1.1, delay: 0.2 });
+
+    revealBatch("#project-details > section:not(#gallery)");
+    reveal("#gallery > h3");
+    revealBatch("#gallery > ul > li", { y: 20, stagger: 0.08 });
+    revealBatch("#project-callouts > *", { stagger: 0.15 });
+
+    ScrollTrigger.refresh();
+}
+
 export function initProjectDetail() {
     const slug = getSlugFromURL();
 
@@ -183,5 +201,6 @@ export function initProjectDetail() {
             return;
         }
         populateProject(project);
+        animateProject();
     });
 }

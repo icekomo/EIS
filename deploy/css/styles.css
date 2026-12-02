@@ -1568,6 +1568,96 @@ footer #footer-content #bottom div a:visited a:active {
   outline: none;
   box-shadow: 0 0 0 2px var(--dark-green);
 }
+#contact-container #contact-right form .upload-field .optional {
+  font-weight: 400;
+  color: var(--dark-grey);
+}
+#contact-container #contact-right form .upload-field .upload-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+#contact-container #contact-right form .upload-field .upload-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 0;
+  padding: 32px 24px;
+  background-color: var(--white);
+  border: 2px dashed rgba(116, 116, 118, 0.35);
+  border-radius: 24px;
+  text-align: center;
+  font-weight: 400;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+#contact-container #contact-right form .upload-field .upload-drop i {
+  font-size: 1.75rem;
+  color: var(--dark-green);
+  margin-bottom: 4px;
+}
+#contact-container #contact-right form .upload-field .upload-drop .upload-text strong {
+  color: var(--dark-green);
+}
+#contact-container #contact-right form .upload-field .upload-drop .upload-hint {
+  font-size: 0.75rem;
+  color: var(--dark-grey);
+}
+#contact-container #contact-right form .upload-field .upload-drop:hover, #contact-container #contact-right form .upload-field .upload-drop.is-dragging {
+  box-shadow: 0 0 0 2px var(--dark-green);
+}
+#contact-container #contact-right form .upload-field:focus-within .upload-drop {
+  box-shadow: 0 0 0 2px var(--dark-green);
+}
+#contact-container #contact-right form .upload-field .upload-list {
+  margin-top: 12px;
+}
+#contact-container #contact-right form .upload-field .upload-list:empty {
+  margin-top: 0;
+}
+#contact-container #contact-right form .upload-field .upload-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--white);
+  border-radius: 100px;
+  padding: 10px 16px 10px 24px;
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+}
+#contact-container #contact-right form .upload-field .upload-list li > i {
+  color: var(--dark-green);
+}
+#contact-container #contact-right form .upload-field .upload-list li .upload-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+#contact-container #contact-right form .upload-field .upload-list li .upload-size {
+  color: var(--dark-grey);
+  white-space: nowrap;
+}
+#contact-container #contact-right form .upload-field .upload-list li .upload-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--dark-grey);
+}
+#contact-container #contact-right form .upload-field .upload-list li .upload-remove:hover, #contact-container #contact-right form .upload-field .upload-list li .upload-remove:focus {
+  outline: none;
+  background-color: var(--light-grey);
+  color: var(--black);
+}
 #contact-container #contact-right form button {
   background-color: var(--dark-green);
   color: var(--white);

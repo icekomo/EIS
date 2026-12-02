@@ -1,9 +1,6 @@
 import { gsap } from "gsap";
-import { GSDevTools } from "gsap/GSDevTools";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
-// import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
 
-gsap.registerPlugin(GSDevTools, ScrollTrigger, DrawSVGPlugin);
+gsap.registerPlugin(ScrollTrigger);
 
-export { gsap, ScrollTrigger, DrawSVGPlugin };
+export { gsap, ScrollTrigger };

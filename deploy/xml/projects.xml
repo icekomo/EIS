@@ -17,38 +17,35 @@
   "desert-sun-solar-array-installation" have draft/placeholder copy and
   placeholder image paths (they didn't have detail content before this
   file existed). Swap in real copy + real image paths whenever you're
-  ready. "mid-continent-refinery-upgrade" mirrors the real content that
-  was already hardcoded in project-detail.html.
+  ready. "pumphouse-exhaust-blanket-thermal-spray-coating" has real copy
+  from the client's intake form (photos are still the original project-1 set).
 -->
 <projects>
 
-    <project id="mid-continent-refinery-upgrade">
-        <category>OIL &amp; GAS</category>
+    <project id="pumphouse-exhaust-blanket-thermal-spray-coating">
+        <category>MECHANICAL UTILITY SYSTEM</category>
         <year>2026</year>
-        <dateCompleted>COMPLETED JUNE 2023</dateCompleted>
-        <title>Mid-Continent Refinery Upgrade</title>
-        <summary>Complete mechanical overhaul and piping installation for a major refinery expansion project.</summary>
-        <description>A critical mechanical overhaul and process piping installation for one of the region's largest refinery facilities, completed ahead of schedule with zero safety incidents.</description>
-        <client>PetroCorp Industries</client>
-        <location>Tulsa, Oklahoma</location>
-        <service>Piping &amp; Maintenance</service>
-        <duration>8 Months</duration>
+        <dateCompleted>COMPLETED JULY 2026</dateCompleted>
+        <title>Pumphouse Exhaust Removable Blanket and Thermal Spray Coating</title>
+        <summary>Non-temperature-controlled pumphouse requiring insulation for personnel protection and a condensation solution.</summary>
+        <description>A removable insulation blanket and thermal insulation spray coating for a non-temperature-controlled pumphouse, protecting personnel from a high-heat exhaust and stopping condensation and corrosion on a cold water pipe.</description>
+        <client>The Hershey Company</client>
+        <location>Annville, PA</location>
+        <service>Thermal Insulation</service>
+        <duration>2 Weeks</duration>
         <cardImage>img/projects/project-1.jpg</cardImage>
         <heroImage>img/project-detail/project-1/project-hero.jpg</heroImage>
-        <overview>The Mid-Continent Refinery Upgrade was a flagship project for Elite Industrial Services, involving the modernization of the plant's main distillation unit and the installation of over 5,000 linear feet of high-pressure process piping. As a critical facility for regional fuel production, minimizing downtime was a primary objective.</overview>
+        <overview>There was a large exhaust that produced a significant amount of heat in a small area, posing an issue with personnel safety as well as the effect the heat had on other mechanicals in the room. In addition, there was a cold water pipe sweating in the same room due to the fluctuations in temperature. The pipe was beginning to show signs of rust, and the water dripping from the pipe posed a personnel safety issue.</overview>
         <challenge>
-            <p>The refinery needed to modernize its main distillation unit and install thousands of feet of high-pressure process piping without taking the facility fully offline, all while meeting a compressed regulatory inspection window.</p>
+            <p>The challenge we encountered was battling the humidity in the room while trying to apply the thermal insulation spray coating.</p>
             <image>img/project-detail/project-1/challenge-1.jpg</image>
             <image>img/project-detail/project-1/challenge-2.jpg</image>
         </challenge>
         <solution>
-            <p>Elite Industrial Services implemented an off-site modular fabrication strategy. By fabricating major piping spools and equipment skids in our controlled facility, we reduced on-site labor requirements by 40% and significantly mitigated safety risks.</p>
-            <item>Advanced 3D laser scanning for precise field measurements.</item>
-            <item>Implementation of a dedicated on-site safety coordinator.</item>
-            <item>Night-shift mobilization for critical heavy lifts during low-traffic periods.</item>
+            <p>Through a combination of monitoring the weather for spikes and falls in humidity and running a dehumidifier, we were able to apply the thermal insulation spray coating in a more controlled environment.</p>
         </solution>
         <result>
-            <p>The refinery upgrade resulted in a 12% increase in throughput capacity for the facility and a significant reduction in emissions. The client reported that the integration of the new systems was seamless, with the commissioning phase completed in record time.</p>
+            <p>Personnel safety risk in the pumphouse was significantly decreased, the surrounding mechanical equipment is now protected from heat damage, and corrosion on the cold water pipe was eliminated, preventing further condensation and decay.</p>
         </result>
         <gallery>
             <image>img/project-detail/project-1/gallery-1.jpg</image>
@@ -59,21 +56,21 @@
             <image>img/project-detail/project-1/gallery-6.jpg</image>
         </gallery>
         <achievements>
-            <item>Zero Safety Incidents recorded over 45,000 man-hours.</item>
-            <item>2 Weeks Ahead of the original delivery schedule.</item>
-            <item>15% Cost Savings through efficient modular fabrication.</item>
+            <item>Personnel safety risk was significantly decreased.</item>
+            <item>Mechanical items were preserved from heat damage.</item>
+            <item>Corrosion was eliminated, preventing further condensation and decay.</item>
         </achievements>
         <seo>
-            <title>Mid-Continent Refinery Upgrade | Elite Industrial Services</title>
-            <description>See how Elite Industrial Services overhauled a major refinery's distillation unit and installed 5,000+ ft of process piping with zero safety incidents.</description>
-            <keywords>refinery piping installation, industrial mechanical overhaul, oil and gas contractor, process piping installation</keywords>
-            <canonical>https://www.eliteindustrialservices.com/project-detail.html?project=mid-continent-refinery-upgrade</canonical>
-            <ogTitle>Mid-Continent Refinery Upgrade | Elite Industrial Services</ogTitle>
-            <ogDescription>A critical mechanical overhaul and process piping installation completed ahead of schedule with zero safety incidents.</ogDescription>
-            <ogImage>https://www.eliteindustrialservices.com/img/project-detail/mid-continent-refinery-upgrade/hero.jpg</ogImage>
-            <twitterTitle>Mid-Continent Refinery Upgrade | Elite Industrial Services</twitterTitle>
-            <twitterDescription>A critical mechanical overhaul and process piping installation completed ahead of schedule with zero safety incidents.</twitterDescription>
-            <twitterImage>https://www.eliteindustrialservices.com/img/project-detail/mid-continent-refinery-upgrade/hero.jpg</twitterImage>
+            <title>Pumphouse Exhaust Removable Blanket and Thermal Spray Coating | Elite Industrial Services</title>
+            <description>Removable exhaust blanket and thermal insulation spray coating for a pumphouse, improving personnel safety and stopping pipe condensation and corrosion.</description>
+            <keywords>thermal insulation, thermal spray coating, removable insulation blanket, exhaust insulation, pipe condensation control, personnel protection insulation</keywords>
+            <canonical>https://www.eliteindustrialservices.com/project-detail.html?project=pumphouse-exhaust-blanket-thermal-spray-coating</canonical>
+            <ogTitle>Pumphouse Exhaust Removable Blanket and Thermal Spray Coating | Elite Industrial Services</ogTitle>
+            <ogDescription>A removable insulation blanket and thermal insulation spray coating for a non-temperature-controlled pumphouse, protecting personnel from a high-heat exhaust and stopping condensation and corrosion on a cold water pipe.</ogDescription>
+            <ogImage>https://www.eliteindustrialservices.com/img/project-detail/project-1/project-hero.jpg</ogImage>
+            <twitterTitle>Pumphouse Exhaust Removable Blanket and Thermal Spray Coating | Elite Industrial Services</twitterTitle>
+            <twitterDescription>A removable insulation blanket and thermal insulation spray coating for a non-temperature-controlled pumphouse, protecting personnel from a high-heat exhaust and stopping condensation and corrosion on a cold water pipe.</twitterDescription>
+            <twitterImage>https://www.eliteindustrialservices.com/img/project-detail/project-1/project-hero.jpg</twitterImage>
         </seo>
     </project>
 
