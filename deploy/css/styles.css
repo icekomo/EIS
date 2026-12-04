@@ -1480,19 +1480,16 @@ footer #footer-content #bottom div a:visited a:active {
   font-size: 1rem;
   margin-bottom: 4px;
 }
+#contact-container #contact-contnet .contact-content ul li .content p {
+  color: var(--black);
+  font-weight: 600;
+}
 #contact-container #contact-contnet .contact-content ul li .content a:link, #contact-container #contact-contnet .contact-content ul li .content a:visited {
   color: var(--black);
   font-weight: 600;
 }
 #contact-container #contact-contnet .contact-content ul li .content a:link:hover, #contact-container #contact-contnet .contact-content ul li .content a:link:active, #contact-container #contact-contnet .contact-content ul li .content a:visited:hover, #contact-container #contact-contnet .contact-content ul li .content a:visited:active {
   color: var(--dark-green);
-}
-#contact-container #contact-contnet .contact-content #hour-container {
-  display: flex;
-}
-#contact-container #contact-contnet .contact-content #hour-container #hour-right {
-  margin-left: auto;
-  font-weight: 600;
 }
 #contact-container #contact-right {
   background-color: var(--light-grey);
@@ -1921,84 +1918,183 @@ footer #footer-content #bottom div a:visited a:active {
 
 /* =============
     Services - Offerings
+    Two sections: #industrial-coatings and
+    #insulation-covers. Home page cards link
+    to these ids.
 ============= */
+.services-section {
+  scroll-margin-top: 80px;
+}
 @media (min-width: 1200px) {
-  #services-offerings-containter {
+  .services-section {
     display: grid;
     grid-template-columns: auto 1200px auto;
     grid-template-areas: ". services .";
   }
 }
 @media (min-width: 1200px) {
-  #services-offerings-containter #services-offering-container {
+  .services-section .services-section-container {
     grid-area: services;
   }
 }
-#services-offerings-containter #services-offering-container ul {
-  display: grid;
-  gap: 16px;
+.services-section .services-section-title {
+  margin-bottom: 36px;
 }
-@media (min-width: 768px) {
-  #services-offerings-containter #services-offering-container ul {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.services-section .services-section-title h3 {
+  color: var(--dark-green);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.services-section .services-section-title h2 {
+  font-size: 2.5rem;
+  font-weight: 950;
+}
+.services-section .services-section-title p {
+  color: var(--dark-grey);
+  font-size: 1.25rem;
+  margin-top: 16px;
 }
 @media (min-width: 992px) {
-  #services-offerings-containter #services-offering-container ul {
-    grid-template-columns: repeat(3, 1fr);
+  .services-section .services-section-title p {
+    width: 75%;
   }
 }
-@media (min-width: 1200px) {
-  #services-offerings-containter #services-offering-container ul {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-#services-offerings-containter #services-offering-container ul .photo {
+.services-section .photo {
   height: 200px;
   background-position: center;
   background-size: cover;
   border-radius: 30px;
 }
 @media (min-width: 768px) {
-  #services-offerings-containter #services-offering-container ul .photo {
+  .services-section .photo {
     height: 250px;
   }
 }
 @media (min-width: 992px) {
-  #services-offerings-containter #services-offering-container ul .photo {
+  .services-section .photo {
     height: 300px;
   }
 }
-#services-offerings-containter #services-offering-container ul h2 {
+
+/* ---------- Industrial Coatings ---------- */
+#industrial-coatings .services-offerings-grid {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 768px) {
+  #industrial-coatings .services-offerings-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 992px) {
+  #industrial-coatings .services-offerings-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 1200px) {
+  #industrial-coatings .services-offerings-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+#industrial-coatings .services-offerings-grid h2 {
   margin: 12px 0px 8px;
 }
-#services-offerings-containter #services-offering-container ul p {
+#industrial-coatings .services-offerings-grid p {
   color: var(--dark-grey);
   margin-bottom: 16px;
 }
-#services-offerings-containter #services-offering-container ul #offering-1 {
+#industrial-coatings .services-offerings-grid #offering-1 {
   background-image: url("../img/services/epoxy-coating.jpg");
 }
-#services-offerings-containter #services-offering-container ul #offering-2 {
+#industrial-coatings .services-offerings-grid #offering-2 {
   background-image: url("../img/services/polyurethane.jpg");
 }
-#services-offerings-containter #services-offering-container ul #offering-3 {
+#industrial-coatings .services-offerings-grid #offering-3 {
   background-image: url("../img/services/zinc-rich.jpg");
 }
-#services-offerings-containter #services-offering-container ul #offering-4 {
+#industrial-coatings .services-offerings-grid #offering-4 {
   background-image: url("../img/services/intumescent.jpg");
 }
-#services-offerings-containter #services-offering-container ul #offering-5 {
+#industrial-coatings .services-offerings-grid #offering-5 {
   background-image: url("../img/services/acrylic.jpg");
 }
-#services-offerings-containter #services-offering-container ul #offering-6 {
+#industrial-coatings .services-offerings-grid #offering-6 {
   background-image: url("../img/services/ceramic.jpg");
 }
-#services-offerings-containter #services-offering-container ul #offering-7 {
+#industrial-coatings .services-offerings-grid #offering-7 {
   background-image: url("../img/services/anti.jpg");
 }
-#services-offerings-containter #services-offering-container ul #offering-8 {
+#industrial-coatings .services-offerings-grid #offering-8 {
   background-image: url("../img/services/building.jpg");
+}
+
+/* ---------- Removable Insulation Covers ---------- */
+#insulation-covers {
+  padding-top: 0;
+  scroll-margin-top: 140px;
+}
+#insulation-covers .covers-feature {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+@media (min-width: 992px) {
+  #insulation-covers .covers-feature {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 48px;
+  }
+}
+#insulation-covers .covers-feature .photo {
+  background-image: url("../img/index/services/cover.jpg");
+}
+@media (min-width: 992px) {
+  #insulation-covers .covers-feature .photo {
+    height: 400px;
+  }
+}
+#insulation-covers .covers-feature .covers-copy {
+  display: grid;
+  gap: 16px;
+}
+#insulation-covers .covers-feature .covers-copy p {
+  color: var(--dark-grey);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+#insulation-covers .covers-benefits {
+  display: grid;
+  gap: 16px;
+  margin-top: 36px;
+}
+@media (min-width: 768px) {
+  #insulation-covers .covers-benefits {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 992px) {
+  #insulation-covers .covers-benefits {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+#insulation-covers .covers-benefits li {
+  background-color: var(--light-grey);
+  border-radius: 32px;
+  padding: 24px;
+}
+#insulation-covers .covers-benefits li .icon {
+  background-color: var(--white);
+  color: var(--dark-green);
+  border-radius: 12px;
+  padding: 12px;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+#insulation-covers .covers-benefits li h3 {
+  margin-bottom: 8px;
+}
+#insulation-covers .covers-benefits li p {
+  color: var(--dark-grey);
 }
 
 /* =============

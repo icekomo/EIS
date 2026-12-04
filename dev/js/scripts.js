@@ -54,4 +54,12 @@ document.addEventListener("DOMContentLoaded", () => {
 ============================================ */
 window.addEventListener("load", () => {
     ScrollTrigger.refresh();
+
+    /* ScrollTrigger's refresh cancels the browser's jump to a
+       #hash (e.g. services.html#insulation-covers from the home
+       page cards), so scroll to the target once layout settles. */
+    if (location.hash) {
+        const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) target.scrollIntoView();
+    }
 });

@@ -59,6 +59,11 @@
                             margin-bottom: 4px;
                         }
 
+                        p{
+                            color: var(--black);
+                            font-weight: 600;
+                        }
+
                         a:link, a:visited{
                             color: var(--black);
                             font-weight: 600;
@@ -72,14 +77,6 @@
                 }
             }
 
-            #hour-container{
-                display: flex;
-
-                #hour-right{
-                    margin-left: auto;
-                    font-weight: 600;
-                }
-            }
         }
     }
 
